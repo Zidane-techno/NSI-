@@ -155,7 +155,7 @@ textarea{width:100%;min-height:70px}
      (les élèves verront « Correction disponible prochainement »).
    ===================================================================== */
 const CONFIG = {
-  corrections: { tp1: true, tp2: true, tp2ex: true, tp3: true, tp4: false, s4tp1: true }
+  corrections: { tp1: true, tp2: true, tp2ex: true, tp3: true, tp4: true, s4tp1: true, s4tp2: true }
 };
 
 /* ---------- Stockage local (progression élève) ---------- */
@@ -643,7 +643,8 @@ ${ex('tp4-3','Exercice 3','Trouvez la représentation binaire de (0,1)<sub>10</s
 
 1101,1001₂ = 1,1011001 × 2¹¹    car 3₁₀ = 11₂ (l'exposant s'écrit en binaire !)</div>
 ${ex('tp4-tab','Tableau à compléter','<div class="tbl-wrap"><table><tr><th>Nombre de déplacements</th><th>Écriture binaire</th><th>Puissance</th></tr><tr><td>1</td><td class="mono">01</td><td>2¹</td></tr><tr><td>2</td><td class="mono">10</td><td>…</td></tr><tr><td>3</td><td>…</td><td>…</td></tr><tr><td>4</td><td>…</td><td>…</td></tr><tr><td>5</td><td>…</td><td>…</td></tr></table></div>',
-`<div class="tbl-wrap"><table><tr><th>Déplacements</th><th>Binaire</th><th>Puissance</th></tr><tr><td>1</td><td class="mono">01</td><td>2¹</td></tr><tr><td>2</td><td class="mono">10</td><td>2¹⁰</td></tr><tr><td>3</td><td class="mono">11</td><td>2¹¹</td></tr><tr><td>4</td><td class="mono">100</td><td>2¹⁰⁰</td></tr><tr><td>5</td><td class="mono">101</td><td>2¹⁰¹</td></tr></table></div>`,'tp4')}
+`<div class="tbl-wrap"><table><tr><th>Déplacements</th><th>Binaire</th><th>Puissance</th></tr><tr><td>1</td><td class="mono">01</td><td>2¹</td></tr><tr><td>2</td><td class="mono">10</td><td>2¹⁰</td></tr><tr><td>3</td><td class="mono">11</td><td>2¹¹</td></tr><tr><td>4</td><td class="mono">100</td><td>2¹⁰⁰</td></tr><tr><td>5</td><td class="mono">101</td><td>2¹⁰¹</td></tr></table></div>
+<p>L'exposant est le nombre de déplacements de la virgule, <b>écrit en binaire</b> : 2¹⁰¹ signifie « 2 puissance 5 » (101<sub>2</sub> = 5).</p>`,'tp4')}
 <p>Pour décaler la virgule vers la <b>droite</b>, on utilise des puissances négatives : 0,0110 = 1,10 × 2<sup>−10</sup> (décalage de 2 rangs).</p>
 <div class="box def"><b>Synthèse</b>L'écriture scientifique écrit un nombre de façon normalisée et compacte avec :<br>
 • une <b>mantisse</b> : un nombre avec un seul chiffre (non nul) avant la virgule ;<br>
@@ -652,7 +653,8 @@ ${ex('tp4-tab','Tableau à compléter','<div class="tbl-wrap"><table><tr><th>Nom
 ${ex('tp4-4','Exercice 4','Écrivez en écriture scientifique (base 10) : trois, treize, douze virgule cinq, un tiers, mille tiers, sept, soixante-dix.',
 `<div class="tbl-wrap"><table><tr><th>Nombre</th><th>Écriture scientifique</th></tr>
 <tr><td>trois</td><td>3 × 10⁰</td></tr><tr><td>treize</td><td>1,3 × 10¹</td></tr><tr><td>douze virgule cinq</td><td>1,25 × 10¹</td></tr>
-<tr><td>un tiers</td><td>3,333… × 10⁻¹</td></tr><tr><td>mille tiers</td><td>3,333… × 10²</td></tr><tr><td>sept</td><td>7 × 10⁰</td></tr><tr><td>soixante-dix</td><td>7 × 10¹</td></tr></table></div>`,'tp4')}
+<tr><td>un tiers</td><td>3,333… × 10⁻¹</td></tr><tr><td>mille tiers</td><td>3,333… × 10²</td></tr><tr><td>sept</td><td>7 × 10⁰</td></tr><tr><td>soixante-dix</td><td>7 × 10¹</td></tr></table></div>
+<p>Méthode : on déplace la virgule pour n'avoir <b>qu'un seul chiffre non nul avant la virgule</b> ; le nombre de déplacements donne l'exposant (positif si la virgule va vers la gauche, négatif si elle va vers la droite). Ex. : 333,33… → 3,3333… : 2 déplacements vers la gauche → × 10².</p>`,'tp4')}
 
 <h3>3. Représentation des flottants : la norme IEEE 754</h3>
 <p>La norme <b>IEEE 754</b> (1985) est la plus utilisée. Deux formats : <b>simple précision</b> (32 bits) et <b>double précision</b> (64 bits).</p>
@@ -685,7 +687,9 @@ exposant : −2 + 127 = 125 = 01111101
 mantisse : 23 zéros ; signe : 0
 
 0 01111101 00000000000000000000000
-0011 1110 1000 0000 0000 0000 0000 0000</div><p><span class="ans mono">00111110100000000000000000000000</span> = <span class="ans mono">3E800000</span><sub>16</sub></p>`,'tp4')}
+0011 1110 1000 0000 0000 0000 0000 0000
+   3    E    8    0    0    0    0    0</div><div class="out">${bitsHTML('00111110100000000000000000000000', i=> i===0?'s': i<9?'e':'m')}</div><p><span class="ans mono">00111110100000000000000000000000</span> = <span class="ans mono">3E800000</span><sub>16</sub></p>
+<p>Pour l'hexadécimal, on découpe les 32 bits en <b>paquets de 4</b> et on convertit chaque paquet. <a href="#outils-ieee">🧪 Vérifier avec le visualiseur IEEE 754</a></p>`,'tp4')}
 <h4>Sens inverse : IEEE 754 → décimal</h4>
 <div class="calc">0 01111101 00000000000000000000000
 signe 0 → positif
@@ -696,13 +700,16 @@ ${ex('tp4-6','Exercice 6','Déterminez la représentation au format simple préc
 exposant : −4 + 127 = 123 = 01111011
 mantisse (tronquée à 23 bits) : 10011001100110011001100
 signe : 0</div>
-<p><span class="ans mono">00111101110011001100110011001100</span> = <span class="mono">3DCCCCCC</span><sub>16</sub></p>
+<div class="out">${bitsHTML('00111101110011001100110011001100', i=> i===0?'s': i<9?'e':'m')}</div><p><span class="ans mono">00111101110011001100110011001100</span> = <span class="mono">3DCCCCCC</span><sub>16</sub></p>
 <p>Si on reconvertit ce nombre en décimal, on obtient <b>0,099999994…</b> et non 0,1 : la mantisse limitée à 23 bits nous a obligés à <b>tronquer</b> (et même avec plus de bits, le motif « 0011 » est infini).</p>`,'tp4')}
 ${ex('tp4-7','Exercice 7','Dans une console Python, tapez : <code>0.1 + 0.2</code>',
 `${py(`>>> 0.1 + 0.2
 0.30000000000000004
 >>> 0.1 + 0.2 == 0.3
-False`)}<p>Ce n'est pas un bug de Python : c'est la conséquence directe du nombre limité de bits pour représenter les flottants. <b>On évite donc de tester l'égalité entre deux flottants.</b></p>`,'tp4')}
+False`)}<p>Ce n'est pas un bug de Python : c'est la conséquence directe du nombre limité de bits pour représenter les flottants. Comme on l'a vu à l'exercice 3, 0,1 (et 0,2) n'ont pas d'écriture binaire finie : la machine stocke des <b>valeurs approchées</b>, et les petites erreurs s'additionnent.</p>
+<p><b>On évite donc de tester l'égalité entre deux flottants.</b> On vérifie plutôt que leur écart est très petit :</p>
+${py(`>>> abs((0.1 + 0.2) - 0.3) < 1e-9
+True`)}`,'tp4')}
 ${ex('tp4-8','Exercice 8','Déterminez la représentation au format simple précision d\'un tiers (1/3), en binaire et en hexadécimal.',
 `<div class="calc">1/3 × 2 = 2/3 → 0
 2/3 × 2 = 4/3 → 1  (reste 1/3)
@@ -711,7 +718,7 @@ ${ex('tp4-8','Exercice 8','Déterminez la représentation au format simple préc
 exposant : −2 + 127 = 125 = 01111101
 mantisse (23 bits) : 01010101010101010101010
 signe : 0</div>
-<p><span class="ans mono">00111110101010101010101010101010</span> = <span class="ans mono">3EAAAAAA</span><sub>16</sub></p>
+<div class="out">${bitsHTML('00111110101010101010101010101010', i=> i===0?'s': i<9?'e':'m')}</div><p><span class="ans mono">00111110101010101010101010101010</span> = <span class="ans mono">3EAAAAAA</span><sub>16</sub></p>
 <div class="box"><b>Pour aller plus loin</b>En réalité, la machine n'arrondit pas en tronquant mais « au plus proche » : Python/le processeur stockent <span class="mono">3EAAAAAB</span> (et <span class="mono">3DCCCCCD</span> pour 0,1). Le principe reste le même : la valeur stockée n'est qu'une approximation.</div>`,'tp4')}
 `;
 
@@ -1075,6 +1082,648 @@ QUIZ.push(
   {seq:4, q:'Quel était le composant de base du Colossus (1943) ?', o:['le transistor','le tube électronique','le circuit intégré','le microprocesseur'], a:1, e:'Le transistor n\'a été inventé qu\'en 1947.'}
 );
 
+
+/* =====================================================================
+   Séquence 4 — TP2 : Mémoire et microprocesseur
+   ===================================================================== */
+SEQ4.desc = 'Transistors · portes logiques · additionneurs · mémoire · microprocesseur · assembleur';
+SEQ4.pages.push({id:'tp2', label:'TP2 · Mémoire et microprocesseur', kind:'TP', exCount:3});
+
+/* ---------- Coloration de l'assembleur ---------- */
+function asmHL(src){
+  let h = src.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return h.split('\n').map(l=>{
+    let c=''; const k=l.search(/\/\/|;/); if(k>=0){ c='<span class="cm">'+l.slice(k)+'</span>'; l=l.slice(0,k); }
+    l = l.replace(/^(\s*)([A-Za-z_]\w*):/,'$1<span class="st">$2</span>:')
+         .replace(/\b(LDR|STR|ADD|SUB|MOV|CMP|BEQ|BNE|BGT|BLT|B|HALT)\b/g,'<span class="kw">$1</span>')
+         .replace(/\b(R\d{1,2})\b/g,'<span class="fn">$1</span>')
+         .replace(/(#-?\d+)/g,'<span class="nb">$1</span>')
+         .replace(/(<\/span>\s+|,\s*)(\d+)\b(?![^<]*<\/span>)/g,'$1<span class="nb2">$2</span>')
+         .replace(/(B[A-Z]{0,2}<\/span>\s+)([A-Za-z_]\w*)/g,'$1<span class="st">$2</span>');
+    return l+c;
+  }).join('\n');
+}
+function asm(src, btn){
+  return `<div class="code"><button onclick="copyCode(this)">Copier</button><pre>${asmHL(src)}</pre></div>`;
+}
+(function(){ const s=document.createElement('style'); s.textContent=`
+.nb2{color:#ffcb6b}
+.fig{display:block;margin:10px auto;max-width:100%;height:auto}
+.figcap{text-align:center;color:var(--muted);font-size:.88rem;margin:-4px 0 12px}
+.instr td{text-align:left;vertical-align:top}
+.instr code{white-space:nowrap}
+.instr code{background:var(--code-bg);color:var(--code-ink);padding:3px 8px;display:inline-block;line-height:1.45}
+.widget{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:16px 0}
+.widget > .wh{font-weight:700;color:var(--brand);margin-bottom:6px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.widget > .wh .tag{font-size:.72rem;background:#fdf4e5;color:#a86a10;border:1px solid #f1d4a3;border-radius:999px;padding:1px 9px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.ram{display:grid;grid-template-columns:auto auto 1fr;gap:3px 10px;align-items:center;font-family:var(--mono);font-size:.9rem}
+.ram .a{color:var(--muted);text-align:right}
+.ram .cell{display:flex;gap:2px}
+.ram .cell span{width:20px;height:24px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #d8dde8;border-radius:4px;background:#eef1f7;font-weight:700;font-size:.8rem;transition:background .3s}
+.ram .cell.hl span{background:#fff3c4;border-color:#e0a800}
+.ram .cell.off span{background:#d9dce3;color:#d9dce3}
+.ram .v{color:var(--brand);font-weight:700}
+.sim{display:grid;grid-template-columns:minmax(220px,1fr) minmax(260px,1.3fr);gap:14px}
+@media (max-width:760px){ .sim{grid-template-columns:1fr} }
+.listing{background:var(--code-bg);color:var(--code-ink);border-radius:10px;padding:8px 0;font-family:var(--mono);font-size:.86rem;line-height:1.55;overflow-x:auto}
+.listing div{padding:0 12px;white-space:pre;border-left:4px solid transparent}
+.listing div.cur{background:#3a4157;border-left-color:var(--accent)}
+.listing .ad{color:#7f8aa3;display:inline-block;width:28px}
+.regs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.regs div,.memv div{border:1px solid var(--line);border-radius:8px;padding:3px 6px;text-align:center;font-family:var(--mono);font-size:.85rem;background:#fafaf7;transition:background .4s}
+.regs div b,.memv div b{display:block;font-size:1.05rem;color:var(--brand)}
+.regs div.chg,.memv div.chg{background:#fff3c4;border-color:#e0a800}
+.memv{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px}
+.explain{background:#eef4fd;border-left:4px solid var(--brand-2);border-radius:0 8px 8px 0;padding:6px 10px;font-size:.93rem;min-height:2.2em}
+.pyl{background:#1e2230;color:#e8ecf4;border-radius:10px;padding:8px 0;font-family:var(--mono);font-size:.86rem;line-height:1.55}
+.pyl div{padding:0 12px;white-space:pre;border-left:4px solid transparent}
+.pyl div.cur{background:#3a4157;border-left-color:#82aaff}
+.map td{text-align:left;font-family:var(--mono);font-size:.86rem;vertical-align:middle}
+.initr{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:.85rem}
+.initr input{width:58px;padding:3px 6px;font-family:var(--mono)}
+.wire{transition:stroke .25s}
+.flow{stroke-dasharray:7 5;animation:flow .6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-12}}
+.flowr{stroke-dasharray:7 5;animation:flowr .6s linear infinite}
+@keyframes flowr{to{stroke-dashoffset:12}}
+`; document.head.appendChild(s); })();
+
+/* ---------- Figures SVG ---------- */
+function svgChip(){
+  let pins=''; for(let i=0;i<7;i++){ const p=38+i*14;
+    pins+=`<rect x="${p}" y="14" width="6" height="14" fill="#b9c0cc"/><rect x="${p}" y="132" width="6" height="14" fill="#b9c0cc"/><rect x="14" y="${p}" width="14" height="6" fill="#b9c0cc"/><rect x="132" y="${p}" width="14" height="6" fill="#b9c0cc"/>`; }
+  return `<svg class="fig" viewBox="0 0 160 160" width="150" role="img" aria-label="Microprocesseur">${pins}
+  <rect x="28" y="28" width="104" height="104" rx="10" fill="#2b3245"/><rect x="44" y="44" width="72" height="72" rx="6" fill="#3d4762" stroke="#e8a33d" stroke-width="2"/>
+  <text x="80" y="86" text-anchor="middle" font-family="monospace" font-weight="700" font-size="22" fill="#fff">CPU</text></svg>`;
+}
+function svgArchi(jump){
+  const regs=[...Array(8)].map((_,i)=>`<rect x="70" y="${78+i*20}" width="60" height="16" rx="3" fill="#57a85a"/><text x="100" y="${90+i*20}" text-anchor="middle" font-size="11" fill="#fff" font-family="monospace">R${i}</text>`).join('');
+  const code = jump
+    ? [['n°343','instruction 1'],['n°344','instruction 2'],['n°345','instruction 3'],['⋮',''],['n°354','si R1 > 0 aller en 4521'],['n°355','…'],['⋮',''],['n°4521','…']]
+    : [['n°343','instruction 1'],['n°344','instruction 2'],['n°345','instruction 3'],['⋮','']];
+  const cy = (i)=>83+i*17;
+  const codeTxt = code.map((c,i)=>`<text x="490" y="${cy(i)}" font-size="12" font-family="monospace" fill="#5a4300">${c[0]}</text><text x="550" y="${cy(i)}" font-size="12" fill="#5a4300">${c[1]}</text>`).join('');
+  const codeH = jump?150:90, dataY = 58+codeH+12;
+  const data=[['n°487','42'],['n°512','125'],['n°513','789']].map((d,i)=>`<text x="490" y="${dataY+40+i*17}" font-size="12" font-family="monospace" fill="#1d5a32">${d[0]} : ${d[1]}</text>`).join('');
+  const jumpArrow = jump ? `<path d="M720 ${cy(4)-4} C 760 ${cy(4)}, 760 ${cy(7)-6}, 722 ${cy(7)-4}" fill="none" stroke="#c0392b" stroke-width="2.2" marker-end="url(#arR)"/><text x="748" y="${(cy(4)+cy(7))/2}" font-size="11" fill="#c0392b" text-anchor="middle" transform="rotate(90 748 ${(cy(4)+cy(7))/2})">saut</text>` : '';
+  return `<svg class="fig" viewBox="0 0 780 ${jump?420:380}" role="img" aria-label="Architecture processeur et mémoire">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1d2433"/></marker>
+  <marker id="arR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker></defs>
+  <text x="215" y="22" text-anchor="middle" font-weight="700" font-size="17" fill="#1f4e79">Processeur (CPU)</text>
+  <rect x="10" y="32" width="410" height="${jump?320:290}" rx="12" fill="#f4f7fc" stroke="#1f4e79" stroke-width="2"/>
+  <rect x="26" y="46" width="378" height="${jump?218:208}" rx="8" fill="#fff" stroke="#9aa3b5"/>
+  <text x="50" y="${jump?178:170}" font-size="12" font-weight="700" fill="#57a85a" transform="rotate(-90 50 ${jump?178:170})" text-anchor="middle">Registres</text>
+  ${regs}
+  <path d="M215 90 L285 128 L285 196 L215 234 L215 184 L238 162 L215 140 Z" fill="#2a6fdb"/>
+  <text x="252" y="166" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">UAL</text>
+  <line x1="132" y1="115" x2="211" y2="115" stroke="#1d2433" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="132" y1="210" x2="211" y2="210" stroke="#1d2433" stroke-width="2" marker-end="url(#ar)"/>
+  <polyline points="285,162 330,162 330,62 60,62 60,84 66,84" fill="none" stroke="#1d2433" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="345" y="${jump?250:244}" font-size="12" font-weight="700" text-anchor="middle" fill="#1d2433">Partie opérative</text>
+  <text x="352" y="120" font-size="11" fill="#5d6678" text-anchor="middle">résultat</text>
+  <rect x="26" y="${jump?290:274}" width="378" height="${jump?48:42}" rx="8" fill="#fff" stroke="#9aa3b5"/>
+  <text x="215" y="${jump?319:300}" font-size="14" font-weight="700" text-anchor="middle">Unité de commande</text>
+  <line x1="150" y1="${jump?288:272}" x2="150" y2="${jump?268:258}" stroke="#1d2433" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="280" y1="${jump?266:256}" x2="280" y2="${jump?286:270}" stroke="#1d2433" stroke-width="2" marker-end="url(#ar)"/>
+  <text x="${jump?615:615}" y="22" text-anchor="middle" font-weight="700" font-size="17" fill="#1f4e79">Mémoire vive (RAM)</text>
+  <rect x="470" y="32" width="${jump?300:290}" height="${jump?320:290}" rx="12" fill="#fbfaf6" stroke="#1f4e79" stroke-width="2"/>
+  <rect x="482" y="46" width="${jump?250:266}" height="${codeH+10}" rx="8" fill="#fde9a8"/>
+  <text x="${jump?700:735}" y="64" font-size="13" font-weight="700" text-anchor="end" fill="#5a4300">Code (instructions)</text>
+  ${codeTxt}
+  <rect x="482" y="${dataY}" width="${jump?250:266}" height="${jump?100:110}" rx="8" fill="#b9e3bd"/>
+  <text x="${jump?700:735}" y="${dataY+20}" font-size="13" font-weight="700" text-anchor="end" fill="#1d5a32">Données (valeurs)</text>
+  ${data}
+  ${jumpArrow}
+  <line x1="0" y1="${jump?400:360}" x2="780" y2="${jump?400:360}" stroke="#1d2433" stroke-width="5"/>
+  <text x="6" y="${jump?392:352}" font-weight="700" font-size="15">Bus</text>
+  <line x1="215" y1="${jump?356:326}" x2="215" y2="${jump?394:354}" stroke="#1d2433" stroke-width="2" marker-start="url(#ar)" marker-end="url(#ar)"/>
+  <line x1="615" y1="${jump?356:326}" x2="615" y2="${jump?394:354}" stroke="#1d2433" stroke-width="2" marker-start="url(#ar)" marker-end="url(#ar)"/>
+  </svg>`;
+}
+function svgBus(){
+  const C={a:'#c0392b',d:'#2e8b57',c:'#2a6fdb'};
+  const dev=[[390,'RAM'],[495,'ROM'],[600,'Périph.'],[705,'Disque']];
+  const taps = dev.map(([x,n])=>`
+    <line x1="${x-14}" y1="60" x2="${x-14}" y2="160" stroke="${C.a}" stroke-width="3" marker-end="url(#ba)"/>
+    <line x1="${x}" y1="95" x2="${x}" y2="160" stroke="${C.d}" stroke-width="3" marker-start="url(#bd)" marker-end="url(#bd)"/>
+    <line x1="${x+14}" y1="130" x2="${x+14}" y2="160" stroke="${C.c}" stroke-width="3" marker-start="url(#bc)" marker-end="url(#bc)"/>
+    <rect x="${x-42}" y="162" width="84" height="40" rx="8" fill="#fff" stroke="#1d2433" stroke-width="1.5"/>
+    <text x="${x}" y="187" text-anchor="middle" font-size="13" font-weight="700">${n}</text>`).join('');
+  return `<svg class="fig" viewBox="0 0 815 225" role="img" aria-label="Les trois bus">
+  <defs>${['a','d','c'].map(k=>`<marker id="b${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${C[k]}"/></marker>`).join('')}</defs>
+  <rect x="10" y="40" width="110" height="110" rx="10" fill="#2b3245"/><text x="65" y="101" text-anchor="middle" fill="#fff" font-weight="700" font-family="monospace" font-size="20">CPU</text>
+  <line x1="120" y1="60" x2="800" y2="60" stroke="${C.a}" stroke-width="5" marker-end="url(#ba)"/>
+  <line x1="120" y1="95" x2="800" y2="95" stroke="${C.d}" stroke-width="5" marker-start="url(#bd)" marker-end="url(#bd)"/>
+  <line x1="120" y1="130" x2="800" y2="130" stroke="${C.c}" stroke-width="5" marker-start="url(#bc)" marker-end="url(#bc)"/>
+  <text x="140" y="52" font-size="13" font-weight="700" fill="${C.a}">bus d'adresse (CPU → composants)</text>
+  <text x="140" y="87" font-size="13" font-weight="700" fill="${C.d}">bus de données (dans les deux sens)</text>
+  <text x="140" y="122" font-size="13" font-weight="700" fill="${C.c}">bus de contrôle (lecture / écriture…)</text>
+  ${taps}</svg>`;
+}
+function instrFormat(){
+  const f=(bits,bg,bd,col,lab)=>`<div style="display:inline-flex;flex-direction:column;align-items:center;margin:2px">
+     <span class="bits">${[...bits].map(b=>`<span class="bit" style="background:${bg};border-color:${bd};color:${col}">${b}</span>`).join('')}</span>
+     <span style="font-size:.75rem;color:${col};font-weight:700;margin-top:2px;text-align:center">${lab}</span></div>`;
+  return `<div style="display:flex;justify-content:center;margin:10px 0"><table style="margin:0"><tr>
+    <td style="background:#fde9a8;font-weight:700;padding:8px 22px">champ code opération</td>
+    <td style="background:#d7e6fb;font-weight:700;padding:8px 22px">champ opérandes</td></tr></table></div>
+  <p class="figcap">Une instruction machine = un code opération (quoi faire) + des opérandes (sur quoi le faire).</p>
+  <div class="card" style="text-align:center">
+    <div style="margin-bottom:6px">${asm('ADD R1,R2,#125').replace('class="code"','class="code" style="display:inline-block;min-width:260px"')}</div>
+    <div style="font-size:1.4rem;line-height:1">⇅ <span style="font-size:.85rem;color:var(--muted)">le programme <b>assembleur</b> traduit</span></div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:center;margin-top:8px">
+    ${f('111000101000','#fde9a8','#e0c060','#8a5a00','code opération : ADD')}
+    ${f('0010','#d7e6fb','#9fbef0','#1f4e79','R2')}
+    ${f('0001','#d7e6fb','#9fbef0','#1f4e79','R1 (destination)')}
+    ${f('000001111101','#e2f3e9','#a7d8bb','#2e8b57','#125 (valeur immédiate)')}
+    </div>
+    <p class="sub" style="margin:8px 0 0">Les 32 bits de l'instruction : <span class="mono">11100010100000100001000001111101</span><br>(codage réel d'un processeur ARM ; 01111101<sub>2</sub> = 125)</p>
+  </div>`;
+}
+
+/* ---------- Bascule D (mémoire 1 bit) ---------- */
+let latch = {D:0, E:0, Q:0};
+function latchCompute(){ if(latch.E) latch.Q = latch.D; }
+function latchSVG(){
+  const {D,E,Q}=latch, nD=1-D, R=nD&E, S=D&E, nQ=1-Q;
+  const col=v=>v?'#e8a33d':'#9aa3b5', w=v=>v?4:2.5;
+  const wire=(pts,v)=>`<polyline class="wire" points="${pts}" fill="none" stroke="${col(v)}" stroke-width="${w(v)}" stroke-linejoin="round"/>`;
+  const dot=(x,y,v)=>`<circle cx="${x}" cy="${y}" r="4" fill="${col(v)}"/>`;
+  const AND=(x,y)=>`<path d="M${x},${y-20} L${x+20},${y-20} A20,20 0 0 1 ${x+20},${y+20} L${x},${y+20} Z" fill="#fff" stroke="#1d2433" stroke-width="2"/>`;
+  const NOR=(x,y)=>`<path d="M${x},${y-20} Q${x+16},${y} ${x},${y+20} Q${x+34},${y+20} ${x+46},${y} Q${x+34},${y-20} ${x},${y-20} Z" fill="#fff" stroke="#1d2433" stroke-width="2"/><circle cx="${x+50}" cy="${y}" r="4" fill="#fff" stroke="#1d2433" stroke-width="2"/>`;
+  const btn=(x,y,name,v)=>`<g style="cursor:pointer" onclick="latch.${name}^=1;drawLatch()"><rect x="${x-34}" y="${y-15}" width="44" height="30" rx="8" fill="${v?'#ffd54a':'#e9ecf2'}" stroke="${v?'#e0a800':'#b9c0cc'}" stroke-width="2"/><text x="${x-12}" y="${y+5}" text-anchor="middle" font-weight="700" font-family="monospace" font-size="15">${name}=${v}</text></g>`;
+  const out=(x,y,lab,v)=>`<circle cx="${x}" cy="${y}" r="15" fill="${v?'#ffd54a':'#e9ecf2'}" stroke="${v?'#e0a800':'#b9c0cc'}" stroke-width="2" ${v?'style="filter:drop-shadow(0 0 6px #ffd54a)"':''}/><text x="${x}" y="${y+5}" text-anchor="middle" font-weight="700" font-family="monospace">${v}</text><text x="${x+24}" y="${y+5}" font-weight="700" font-size="16">${lab}</text>`;
+  return `<svg class="fig" viewBox="0 0 500 230" style="max-width:560px" role="img" aria-label="Bascule D">
+  ${wire('40,40 88,40',D)}${wire('62,40 62,180 178,180',D)}
+  ${wire('126,40 178,40',nD)}
+  ${wire('40,115 150,115',E)}${wire('150,115 150,60 178,60',E)}${wire('150,115 150,160 178,160',E)}
+  ${wire('218,50 296,50',R)}${wire('218,170 296,170',S)}
+  ${wire('342,60 420,60',Q)}${wire('342,160 420,160',nQ)}
+  ${wire('362,60 362,95 264,125 264,150 296,150',Q)}
+  ${wire('362,160 362,125 264,95 264,70 296,70',nQ)}
+  ${dot(62,40,D)}${dot(150,115,E)}${dot(362,60,Q)}${dot(362,160,nQ)}
+  <path d="M88,24 L118,40 L88,56 Z" fill="#fff" stroke="#1d2433" stroke-width="2"/><circle cx="122" cy="40" r="4" fill="#fff" stroke="#1d2433" stroke-width="2"/>
+  ${AND(178,50)}${AND(178,170)}${NOR(288,60)}${NOR(288,160)}
+  <text x="103" y="18" text-anchor="middle" font-size="11" fill="#5d6678">NON</text>
+  <text x="198" y="22" text-anchor="middle" font-size="11" fill="#5d6678">ET</text><text x="198" y="207" text-anchor="middle" font-size="11" fill="#5d6678">ET</text>
+  <text x="312" y="32" text-anchor="middle" font-size="11" fill="#5d6678">NON-OU</text><text x="312" y="197" text-anchor="middle" font-size="11" fill="#5d6678">NON-OU</text>
+  ${btn(40,40,'D',D)}${btn(40,115,'E',E)}
+  ${out(440,60,'Q',Q)}${out(440,160,'Q̄',nQ)}
+  </svg>`;
+}
+function drawLatch(){
+  latchCompute();
+  const o=$('#latchOut'); if(!o) return;
+  o.innerHTML = latchSVG() + `<div class="explain">${latch.E
+    ? `E = 1 : la bascule est <b>ouverte en écriture</b>, Q recopie D → Q = <b>${latch.Q}</b>.`
+    : `E = 0 : la bascule est <b>verrouillée</b>. Changez D : Q reste à <b>${latch.Q}</b>, le bit est <b>mémorisé</b> !`}</div>`;
+}
+
+/* ---------- RAM interactive ---------- */
+let ram = {cells:[0,42,0,125,7,0,255,0], on:true, sel:1, last:null, reg:0};
+function ramAct(kind){
+  if(!ram.on) return;
+  const a = +$('#ramAddr').value, v = Math.max(0,Math.min(255, parseInt($('#ramVal').value)||0));
+  ram.sel=a;
+  if(kind==='w'){ ram.cells[a]=v; ram.last={k:'w',a,v}; }
+  else { ram.reg=ram.cells[a]; ram.last={k:'r',a,v:ram.cells[a]}; }
+  drawRam();
+}
+function ramPower(){ ram.on=!ram.on; if(ram.on){ ram.cells=ram.cells.map(()=>0); } ram.last={k:ram.on?'on':'off'}; drawRam(); }
+function busMini(l){
+  const act = l && (l.k==='r'||l.k==='w');
+  const A = act? `${l.a} (${l.a.toString(2).padStart(3,'0')}₂)` : '—';
+  const Dv = act? `${l.v}` : '—';
+  const Cv = act? (l.k==='r'?'LECTURE':'ÉCRITURE') : '—';
+  const cl=(c,on)=>on?c:'#c9ced8';
+  const dir = act && l.k==='r' ? 'flowr' : 'flow';
+  return `<svg viewBox="0 0 420 150" style="width:100%;max-width:440px;display:block;margin:6px auto">
+  <rect x="5" y="25" width="80" height="100" rx="8" fill="#2b3245"/><text x="45" y="72" fill="#fff" text-anchor="middle" font-weight="700" font-family="monospace">CPU</text>
+  <text x="45" y="94" fill="#ffd54a" text-anchor="middle" font-family="monospace" font-size="12">R1=${ram.reg}</text>
+  <rect x="335" y="25" width="80" height="100" rx="8" fill="#fff" stroke="#1f4e79" stroke-width="2"/><text x="375" y="80" text-anchor="middle" font-weight="700" fill="#1f4e79">RAM</text>
+  <line x1="85" y1="45" x2="335" y2="45" stroke="${cl('#c0392b',act)}" stroke-width="4" class="${act?'flow':''}"/>
+  <line x1="85" y1="78" x2="335" y2="78" stroke="${cl('#2e8b57',act)}" stroke-width="4" class="${act?dir:''}"/>
+  <line x1="85" y1="111" x2="335" y2="111" stroke="${cl('#2a6fdb',act)}" stroke-width="4" class="${act?'flow':''}"/>
+  <text x="210" y="38" text-anchor="middle" font-size="12" fill="#c0392b" font-weight="700">adresse : ${A}</text>
+  <text x="210" y="71" text-anchor="middle" font-size="12" fill="#2e8b57" font-weight="700">donnée : ${Dv} ${act?(l.k==='r'?'◀':'▶'):''}</text>
+  <text x="210" y="104" text-anchor="middle" font-size="12" fill="#2a6fdb" font-weight="700">contrôle : ${Cv}</text></svg>`;
+}
+function drawRam(){
+  const o=$('#ramOut'); if(!o) return;
+  const rows = ram.cells.map((v,i)=>`<span class="a">${i.toString(2).padStart(3,'0')} · ${i}</span>
+    <span class="cell ${ram.on?'':'off'} ${ram.last&&ram.last.a===i&&ram.on?'hl':''}">${[...(ram.on?v.toString(2).padStart(8,'0'):'????????')].map(b=>`<span>${b}</span>`).join('')}</span>
+    <span class="v">${ram.on?'= '+v:'<span style="color:var(--bad)">perdu</span>'}</span>`).join('');
+  const msg = !ram.last ? 'Choisissez une adresse puis <b>Lire</b> ou <b>Écrire</b>.'
+    : ram.last.k==='r' ? `<b>Lecture</b> : le CPU envoie l'adresse ${ram.last.a} sur le bus d'adresse et « lecture » sur le bus de contrôle ; la RAM renvoie l'octet <b>${ram.last.v}</b> sur le bus de données (rangé dans R1).`
+    : ram.last.k==='w' ? `<b>Écriture</b> : le CPU envoie l'adresse ${ram.last.a}, l'octet <b>${ram.last.v}</b> et « écriture » ; l'ancienne valeur de la cellule est écrasée.`
+    : ram.last.k==='off' ? `⚡ <b>Coupure de courant</b> : les condensateurs se déchargent, toutes les données sont <b>perdues</b>. La RAM est une mémoire <b>volatile</b>.`
+    : `Courant rétabli : la mémoire est vide (toutes les cellules à 0). Les anciennes valeurs ne reviennent pas.`;
+  o.innerHTML = `<div class="sim"><div>
+     <div class="ram"><b style="font-size:.8rem;color:var(--muted)">adresse</b><b style="font-size:.8rem;color:var(--muted)">contenu (1 octet)</b><span></span>${rows}</div></div>
+   <div>
+     <div class="row"><label>Adresse <select id="ramAddr" onchange="ram.sel=+this.value;ram.last=null;drawRam()" ${ram.on?'':'disabled'}>${ram.cells.map((_,i)=>`<option value="${i}" ${i===ram.sel?'selected':''}>${i}</option>`).join('')}</select></label>
+       <label>Valeur <input id="ramVal" type="number" min="0" max="255" value="${ram.cells[ram.sel]||0}" style="width:80px" ${ram.on?'':'disabled'}></label></div>
+     <div class="row"><button class="btn" onclick="ramAct('r')" ${ram.on?'':'disabled'}>📖 Lire</button><button class="btn" onclick="ramAct('w')" ${ram.on?'':'disabled'}>✍️ Écrire</button>
+       <button class="btn ghost" onclick="ramPower()">${ram.on?'⚡ Couper le courant':'🔌 Rallumer'}</button></div>
+     ${busMini(ram.last)}
+   </div></div><div class="explain">${msg}</div>`;
+}
+
+/* ---------- Simulateur d'assembleur ---------- */
+const ASM = {};
+const NREG = 8;
+function asmParse(src){
+  const lines = src.split('\n'), prog=[], labels={}, errs=[];
+  lines.forEach((raw,ln)=>{
+    let l = raw.replace(/(\/\/|;).*$/,'').trim(); if(!l) return;
+    const m = l.match(/^([A-Za-z_]\w*)\s*:\s*(.*)$/);
+    if(m){ labels[m[1]] = prog.length; l=m[2].trim(); if(!l) return; }
+    const sp = l.search(/\s/); const op=(sp<0?l:l.slice(0,sp)).toUpperCase();
+    const args = sp<0?[]:l.slice(sp).split(',').map(s=>s.trim()).filter(s=>s!=='');
+    prog.push({op,args,ln,src:l});
+  });
+  const reg = a=>/^R\d{1,2}$/i.test(a) && +a.slice(1)<NREG;
+  const imm = a=>/^#-?\d+$/.test(a);
+  const num = a=>/^\d+$/.test(a);
+  const need = (p,n)=>{ if(p.args.length!==n) errs.push(`ligne ${p.ln+1} : ${p.op} attend ${n} opérande(s).`); };
+  prog.forEach(p=>{
+    const A=p.args, e=t=>errs.push(`ligne ${p.ln+1} : ${t}`);
+    switch(p.op){
+      case 'LDR': case 'STR': need(p,2); if(A.length===2){ if(!reg(A[0])) e(`${A[0]} n'est pas un registre (R0 à R${NREG-1}).`); if(!num(A[1])) e(`${A[1]} doit être une adresse mémoire (un nombre, sans #).`);} break;
+      case 'ADD': case 'SUB': need(p,3); if(A.length===3){ if(!reg(A[0])||!reg(A[1])) e('les deux premiers opérandes doivent être des registres.'); if(!reg(A[2])&&!imm(A[2])) e(`${A[2]} doit être un registre ou une valeur immédiate (#n).`);} break;
+      case 'MOV': case 'CMP': need(p,2); if(A.length===2){ if(!reg(A[0])) e(`${A[0]} n'est pas un registre.`); if(!reg(A[1])&&!imm(A[1])) e(`${A[1]} doit être un registre ou une valeur immédiate (#n).`);} break;
+      case 'B': case 'BEQ': case 'BNE': case 'BGT': case 'BLT': need(p,1); if(A.length===1 && !num(A[0]) && !(A[0] in labels)) e(`label « ${A[0]} » introuvable.`); break;
+      case 'HALT': need(p,0); break;
+      default: e(`instruction « ${p.op} » inconnue.`);
+    }
+  });
+  return {prog, labels, errs};
+}
+function asmNew(id, opt){
+  ASM[id] = Object.assign({src:'', init:{}, mem:{}, py:null, map:null, editable:true}, opt);
+  asmReset(id);
+}
+function asmReset(id){
+  const S=ASM[id]; const P=asmParse(S.src);
+  Object.assign(S,{P, R:Array(NREG).fill(0), M:Object.assign({},S.mem), pc:0, cmp:null, halted:false, steps:0, last:null, chg:{}, msg:''});
+  for(const k in S.init) S.R[+k.slice(1)] = +S.init[k];
+  if(P.errs.length) S.msg = '<span class="err">⚠ '+P.errs.join('<br>⚠ ')+'</span>';
+  else S.msg = 'Programme prêt. Cliquez sur <b>Pas à pas</b> pour exécuter la première instruction (flèche ▶).';
+}
+function asmVal(S,a){ return a[0]==='#' ? +a.slice(1) : S.R[+a.slice(1)]; }
+function asmStep(id){
+  const S=ASM[id]; if(S.P.errs.length||S.halted) return false;
+  const ins=S.P.prog[S.pc];
+  if(!ins){ S.halted=true; S.msg='Fin du programme (plus d\'instruction). Pensez à terminer par <b>HALT</b>.'; return false; }
+  const A=ins.args, r=a=>+a.slice(1), at=S.pc; let next=S.pc+1, msg='', bus=null; S.chg={};
+  const tgt=a=> /^\d+$/.test(a)? +a : S.P.labels[a];
+  const lbl=a=> /^\d+$/.test(a)? 'l\'adresse '+a : '« '+a+' » (adresse '+S.P.labels[a]+')';
+  switch(ins.op){
+    case 'LDR': { const ad=+A[1], v=S.M[ad]||0; S.R[r(A[0])]=v; S.chg[A[0].toUpperCase()]=1; bus={k:'r',a:ad,v};
+      msg=`Place la valeur stockée à l'adresse mémoire ${ad} (<b>${v}</b>) dans le registre ${A[0].toUpperCase()}.`; break; }
+    case 'STR': { const ad=+A[1], v=S.R[r(A[0])]; S.M[ad]=v; S.chg['@'+ad]=1; bus={k:'w',a:ad,v};
+      msg=`Place la valeur du registre ${A[0].toUpperCase()} (<b>${v}</b>) en mémoire vive à l'adresse ${ad}.`; break; }
+    case 'ADD': case 'SUB': { const x=S.R[r(A[1])], y=asmVal(S,A[2]), v= ins.op==='ADD'? x+y : x-y; S.R[r(A[0])]=v; S.chg[A[0].toUpperCase()]=1;
+      msg = ins.op==='ADD' ? `Additionne ${A[1].toUpperCase()} (${x}) et ${A[2].toUpperCase()} (${y}) : <b>${v}</b> est rangé dans ${A[0].toUpperCase()}.`
+                           : `Soustrait ${A[2].toUpperCase()} (${y}) de ${A[1].toUpperCase()} (${x}) : <b>${v}</b> est rangé dans ${A[0].toUpperCase()}.`; break; }
+    case 'MOV': { const v=asmVal(S,A[1]); S.R[r(A[0])]=v; S.chg[A[0].toUpperCase()]=1;
+      msg=`Place ${A[1][0]==='#'?'le nombre':'la valeur de '+A[1].toUpperCase()+','} <b>${v}</b> dans le registre ${A[0].toUpperCase()}.`; break; }
+    case 'CMP': { const x=S.R[r(A[0])], y=asmVal(S,A[1]); S.cmp={x,y,a:A[0].toUpperCase(),b:A[1].toUpperCase()};
+      msg=`Compare ${A[0].toUpperCase()} (${x}) et ${A[1].toUpperCase()} (${y}) : ${x===y?'égaux':x>y?x+' > '+y:x+' < '+y}. Résultat mémorisé pour le branchement suivant.`; break; }
+    case 'B': next=tgt(A[0]); msg=`Saut inconditionnel vers ${lbl(A[0])}.`; break;
+    case 'BEQ': case 'BNE': case 'BGT': case 'BLT': {
+      if(!S.cmp){ S.halted=true; S.msg=`<span class="err">⚠ ${ins.op} sans CMP avant : rien à tester.</span>`; return false; }
+      const {x,y}=S.cmp, ok = ins.op==='BEQ'? x===y : ins.op==='BNE'? x!==y : ins.op==='BGT'? x>y : x<y;
+      const sym={BEQ:'=',BNE:'≠',BGT:'>',BLT:'<'}[ins.op];
+      if(ok){ next=tgt(A[0]); msg=`${x} ${sym} ${y} est <b>vrai</b> → saut vers ${lbl(A[0])}.`; }
+      else msg=`${x} ${sym} ${y} est <b>faux</b> → pas de saut, on continue à l'instruction suivante.`;
+      break; }
+    case 'HALT': S.halted=true; msg='<b>HALT</b> : arrêt de l\'exécution du programme.'; next=S.pc; break;
+  }
+  S.last={at,bus}; S.steps++; S.msg=msg;
+  if(!S.halted){ if(next==null || next<0 || next>=S.P.prog.length+1 || next===undefined){ S.halted=true; S.msg+=`<br><span class="err">⚠ Aucune instruction à l'adresse ${next}.</span>`; } else S.pc=next; }
+  return !S.halted;
+}
+function asmRun(id){ let n=0; while(asmStep(id) && ++n<2000); if(n>=2000){ ASM[id].halted=true; ASM[id].msg='<span class="err">⚠ Plus de 2000 instructions : boucle infinie ?</span>'; } drawAsm(id); }
+function asmEdit(id){ const S=ASM[id]; const t=$('#'+id+'-src'); if(t) S.src=t.value;
+  document.querySelectorAll(`#${id} [data-init]`).forEach(i=>{ S.init[i.dataset.init]=+i.value||0; });
+  asmReset(id); drawAsm(id); }
+function asmLoad(id, key){ const ex=ASM_EX[key]; const S=ASM[id]; S.cur=key; S.src=ex.src; S.init=Object.assign({},ex.init||{}); S.mem=Object.assign({},ex.mem||{}); asmReset(id); drawAsm(id, true); }
+function asmBus(b){
+  const act=!!b; const cl=(c)=>act?c:'#c9ced8';
+  return `<svg viewBox="0 0 420 130" style="width:100%;display:block">
+  <rect x="5" y="15" width="70" height="100" rx="8" fill="#2b3245"/><text x="40" y="70" fill="#fff" text-anchor="middle" font-weight="700" font-family="monospace" font-size="13">CPU</text>
+  <rect x="345" y="15" width="70" height="100" rx="8" fill="#fff" stroke="#1f4e79" stroke-width="2"/><text x="380" y="70" text-anchor="middle" font-weight="700" fill="#1f4e79" font-size="13">RAM</text>
+  <line x1="75" y1="35" x2="345" y2="35" stroke="${cl('#c0392b')}" stroke-width="4" class="${act?'flow':''}"/>
+  <line x1="75" y1="66" x2="345" y2="66" stroke="${cl('#2e8b57')}" stroke-width="4" class="${act?(b.k==='r'?'flowr':'flow'):''}"/>
+  <line x1="75" y1="97" x2="345" y2="97" stroke="${cl('#2a6fdb')}" stroke-width="4" class="${act?'flow':''}"/>
+  <text x="210" y="28" text-anchor="middle" font-size="12" fill="#c0392b" font-weight="700">adresse : ${act?b.a:'—'}</text>
+  <text x="210" y="59" text-anchor="middle" font-size="12" fill="#2e8b57" font-weight="700">donnée : ${act?b.v+(b.k==='r'?' ◀':' ▶'):'—'}</text>
+  <text x="210" y="90" text-anchor="middle" font-size="12" fill="#2a6fdb" font-weight="700">contrôle : ${act?(b.k==='r'?'LECTURE':'ÉCRITURE'):'—'}</text></svg>`;
+}
+function drawAsm(id, srcChanged){
+  const S=ASM[id], o=$('#'+id); if(!o) return;
+  const P=S.P, pcLine = S.halted&&S.last ? S.P.prog[S.last.at] : P.prog[S.pc];
+  const labelAt = {}; for(const k in P.labels) (labelAt[P.labels[k]] = labelAt[P.labels[k]]||[]).push(k);
+  let lst=''; P.prog.forEach((p,i)=>{ (labelAt[i]||[]).forEach(l=>lst+=`<div><span class="ad"></span>${asmHL(l+':')}</div>`);
+    lst+=`<div class="${pcLine===p?'cur':''}"><span class="ad">${pcLine===p?(S.halted?'■':'▶'):i}</span>  ${asmHL(p.src)}</div>`; });
+  (labelAt[P.prog.length]||[]).forEach(l=>lst+=`<div><span class="ad"></span>${asmHL(l+':')}</div>`);
+  const addrs = new Set(Object.keys(S.M).map(Number)); P.prog.forEach(p=>{ if(p.op==='LDR'||p.op==='STR') addrs.add(+p.args[1]); });
+  const mem = [...addrs].sort((a,b)=>a-b).map(a=>`<div class="${S.chg['@'+a]?'chg':''}">@${a}<b>${S.M[a]??0}</b></div>`).join('') || '<span class="sub" style="grid-column:1/-1;margin:0">Aucune case mémoire utilisée.</span>';
+  const regs = S.R.map((v,i)=>`<div class="${S.chg['R'+i]?'chg':''}">R${i}<b>${v}</b></div>`).join('');
+  const initKeys = Object.keys(S.init);
+  let py='';
+  if(S.py){ const cur = S.halted&&S.last ? S.map[S.last.at] : S.map[S.pc];
+    py = `<div style="margin-top:10px"><b style="font-size:.85rem;color:var(--muted)">Programme Python équivalent</b><div class="pyl">${S.py.map((l,i)=>`<div class="${cur===i?'cur':''}">${l.replace(/</g,'&lt;')}</div>`).join('')}</div></div>`; }
+  const ta = o.querySelector('textarea');
+  if(!ta || srcChanged){
+    o.innerHTML = `${S.examples?`<div class="row"><label>Exemple : <select onchange="asmLoad('${id}',this.value)">${Object.keys(ASM_EX).map(k=>`<option value="${k}" ${k===S.cur?'selected':''}>${ASM_EX[k].t}</option>`).join('')}</select></label></div>`:''}
+    <details ${S.editable===true?'open':''}><summary style="cursor:pointer;color:var(--brand-2);font-weight:600">✏️ Modifier le programme</summary>
+    <textarea id="${id}-src" spellcheck="false" style="font-family:var(--mono);font-size:.88rem;min-height:${Math.min(320,40+S.src.split('\n').length*20)}px" oninput="asmEdit('${id}')">${S.src}</textarea></details>
+    <div class="initr" style="margin-top:6px">Valeurs de départ : ${initKeys.length? initKeys.map(k=>`<label>${k} = <input type="number" data-init="${k}" value="${S.init[k]}" oninput="asmEdit('${id}')"></label>`).join(''):'<span class="sub" style="margin:0">tous les registres à 0</span>'}</div>
+    <div class="row"><button class="btn" onclick="asmStep('${id}');drawAsm('${id}')">▶ Pas à pas</button><button class="btn ghost" onclick="asmRun('${id}')">⏩ Tout exécuter</button><button class="btn ghost" onclick="asmEdit('${id}')">⟲ Recommencer</button></div>
+    <div class="dyn"></div>`;
+  }
+  o.querySelector('.dyn').innerHTML = `<div class="sim">
+    <div><div class="listing">${lst||'<div>(programme vide)</div>'}</div>${py}</div>
+    <div><b style="font-size:.85rem;color:var(--muted)">Registres du CPU</b><div class="regs">${regs}</div>
+      <div class="row" style="font-size:.85rem;margin:6px 0"><span>Instructions exécutées : <b>${S.steps}</b></span><span>Dernier CMP : <b class="mono">${S.cmp?S.cmp.x+' / '+S.cmp.y:'—'}</b></span></div>
+      <b style="font-size:.85rem;color:var(--muted)">Bus (accès à la mémoire)</b>${asmBus(S.last&&S.last.bus)}
+      <b style="font-size:.85rem;color:var(--muted)">Mémoire vive (données)</b><div class="memv">${mem}</div></div>
+  </div><div class="explain" style="margin-top:10px">${S.msg}</div>`;
+}
+const ASM_EX = {
+  label:{t:'Utiliser un label (CMP / BGT)', init:{R4:25}, src:
+`   CMP R4, #18
+   BGT monLabel
+   MOV R0,#14
+   HALT
+monLabel:
+   MOV R0,#18
+   HALT`},
+  ex3:{t:'Exercice 3 : if / else', src:
+`   MOV R0, #4
+   STR R0,30
+   MOV R0, #8
+   STR R0,75
+   LDR R0,30
+   CMP R0, #10
+   BNE else
+   MOV R0, #9
+   STR R0,75
+   B endif
+else:
+   LDR R0,30
+   ADD R0, R0, #1
+   STR R0,30
+endif:
+   MOV R0, #6
+   STR R0,23
+   HALT`},
+  somme:{t:'Bonus : boucle (somme de 1 à 5)', src:
+`// calcule 1 + 2 + 3 + 4 + 5
+   MOV R0, #0      // R0 : la somme
+   MOV R1, #1      // R1 : le compteur
+boucle:
+   CMP R1, #5
+   BGT fin         // si R1 > 5 on sort
+   ADD R0, R0, R1
+   ADD R1, R1, #1
+   B boucle
+fin:
+   STR R0, 100     // résultat en mémoire
+   HALT`},
+  max:{t:'Bonus : maximum de deux nombres', mem:{50:17, 51:42}, src:
+`// le maximum des valeurs aux adresses 50 et 51
+// est rangé à l'adresse 52
+   LDR R0, 50
+   LDR R1, 51
+   CMP R0, R1
+   BGT r0max
+   STR R1, 52
+   HALT
+r0max:
+   STR R0, 52
+   HALT`},
+};
+const EX3_PY = ['x = 4','y = 8','if x == 10:','    y = 9','else:','    x = x + 1','z = 6'];
+const EX3_MAP = {0:0,1:0,2:1,3:1,4:2,5:2,6:2,7:3,8:3,9:3,10:5,11:5,12:5,13:6,14:6,15:6};
+function asmBox(id, title){ return `<div class="widget"><div class="wh">🖥️ ${title} <span class="tag">Simulation</span></div><div id="${id}"></div></div>`; }
+function asmOpen(key){ store.set('asmEx', key); go('#outils-asm'); }
+
+/* ---------- La page ---------- */
+PAGES['s4/tp2'] = () => `
+<h2 class="page">TP2 — Mémoire et microprocesseur</h2>
+<p class="sub">Séquence 4 · Architecture matérielle</p>
+<div class="objectives"><span>🎯 Décrire la mémoire vive (cellules, adresses, volatilité)</span><span>🎯 Connaître les parties du CPU</span><span>🎯 Distinguer les 3 bus</span><span>🎯 Lire et écrire quelques instructions en assembleur</span></div>
+
+<h3>1. La mémoire vive RAM (<i>Random Access Memory</i>)</h3>
+<p>La mémoire vive permet de stocker des <b>données</b> et des <b>programmes</b>.</p>
+<p>L'ordinateur n'utilise que 2 états : la mémoire stocke donc des bits (0 ou 1). Encore une fois, il n'y a pas de « petits 0 » et de « petits 1 » dans la mémoire : ce sont des <b>états électriques</b>.</p>
+<div class="box def"><b>Organisation de la mémoire</b>La mémoire ne gère pas les bits un par un, mais <b>8 par 8</b> : elle gère des <b>octets</b> (1 octet = 8 bits).<br>
+On peut se la représenter comme une suite de <b>cellules</b>, chacune capable de stocker <b>1 octet</b>. Chaque cellule possède une <b>adresse</b> (codée en binaire).</div>
+<p>Les opérations sur la mémoire sont de 2 types :</p>
+<ul><li><b>lecture</b> : aller lire l'octet situé à l'adresse mémoire XXXXX ;</li>
+<li><b>écriture</b> : écrire un octet donné à l'adresse mémoire YYYYY.</li></ul>
+<p>Cette notion d'<b>adresse mémoire</b> est fondamentale : nous allons la retrouver tout au long du TP.</p>
+<div class="widget"><div class="wh">🧪 Une RAM de 8 octets <span class="tag">Simulation</span></div>
+<p class="sub" style="margin:0 0 8px">Lisez et écrivez des octets, observez ce qui passe sur les bus… puis coupez le courant.</p><div id="ramOut"></div></div>
+
+<h4>Un peu de technologie</h4>
+<p>1 bit d'une cellule est l'association d'un <b>transistor</b> et d'un <b>condensateur</b>. Un condensateur peut être soit <b>chargé</b> (on stocke alors un « 1 »), soit <b>déchargé</b> (on stocke un « 0 »).</p>
+<p>Un condensateur ne conserve pas sa charge très longtemps : il doit être alimenté électriquement pour la garder.</p>
+<div class="box key"><b>À retenir</b>La mémoire vive est une mémoire <b>volatile</b> : toutes les données présentes en mémoire sont <b>perdues en cas de coupure de courant</b>.</div>
+<p>Pour conserver les données une fois l'ordinateur éteint, on utilise des <b>mémoires de stockage</b>, comme le disque dur (HDD : <i>Hard Disk Drive</i>) ou le SSD (<i>Solid State Drive</i>). Ils n'ont pas besoin d'alimentation pour conserver les données, mais leurs vitesses de lecture et d'écriture sont <b>beaucoup plus faibles</b> que celles de la RAM.</p>
+<p>On trouve aussi des mémoires vives qui stockent l'information grâce à un circuit de type <b>« bascule »</b>, qui est… une combinaison de portes logiques (voir le <a href="#s4-tp1">TP1</a>). Il n'est pas question d'étudier ce circuit en détail : manipulez-le simplement pour constater qu'il <b>mémorise 1 bit</b>.</p>
+<div class="widget"><div class="wh">💡 Bascule D : mémoriser 1 bit <span class="tag">Simulation</span></div>
+<p class="sub" style="margin:0 0 4px">Cliquez sur <b>D</b> (la donnée) et <b>E</b> (l'autorisation d'écriture). Les fils allumés sont à 1.</p><div id="latchOut"></div></div>
+<div class="box"><b>Remarque : la mémoire ROM</b>Il existe un autre type de mémoire dans un ordinateur : la <b>ROM</b> (<i>Read Only Memory</i>), aussi appelée <b>mémoire morte</b>. Comme son nom l'indique, elle n'est utilisable qu'en <b>lecture</b>. Au contraire de la RAM, la ROM <b>n'est pas volatile</b>. Elle sert notamment à stocker les informations nécessaires au démarrage de l'ordinateur (BIOS / UEFI).</div>
+<a class="vid" href="https://youtu.be/ee-LhNZPZ1U?list=PLAHUBiYBxq_vSMt8oGm-62Fi3JpzKWg5p" target="_blank" rel="noopener">▶ Vidéo : les circuits intégrés</a>
+
+<h3>2. Le microprocesseur CPU (<i>Central Processing Unit</i>)</h3>
+<div class="grid" style="grid-template-columns:160px 1fr;align-items:center">${svgChip()}<p style="margin:0">Le microprocesseur est le <b>« cœur »</b> de l'ordinateur : c'est au niveau du CPU que les instructions sont exécutées.</p></div>
+<p>Il est schématiquement constitué de 3 parties :</p>
+<ul>
+<li>les <b>registres</b> permettent de mémoriser de l'information (donnée ou instruction) au sein même du CPU. Leur nombre et leur taille varient selon le microprocesseur. On les nommera <b>R0, R1, R2…</b> ;</li>
+<li>l'<b>unité arithmétique et logique</b> (<b>UAL</b>, ou ALU en anglais) est chargée de tous les calculs que peut réaliser le microprocesseur. On y retrouve des circuits comme l'<a href="#s4-tp1">additionneur</a> ;</li>
+<li>l'<b>unité de commande</b> récupère les instructions en mémoire, les analyse, puis organise les actions élémentaires nécessaires à leur réalisation.</li>
+</ul>
+${svgArchi(false)}
+<p class="figcap">Registres et UAL forment la <b>partie opérative</b>, pilotée par l'<b>unité de commande</b>. Le CPU échange avec la mémoire par le <b>bus</b>.</p>
+
+<h3>3. Le bus</h3>
+<p>Les données doivent circuler entre les différentes parties de l'ordinateur, notamment entre la mémoire vive et le CPU. Le système qui permet cette circulation s'appelle le <b>bus</b>. Il en existe 3 grands types :</p>
+<ul>
+<li>le <b style="color:#c0392b">bus d'adresse</b> fait circuler des <b>adresses</b> (par exemple l'adresse d'une donnée à aller chercher en mémoire) ;</li>
+<li>le <b style="color:#2e8b57">bus de données</b> fait circuler des <b>données</b> ;</li>
+<li>le <b style="color:#2a6fdb">bus de contrôle</b> spécifie le <b>type d'action</b> (écriture d'une donnée en mémoire, lecture d'une donnée…).</li>
+</ul>
+${svgBus()}
+<p class="figcap">Remontez à la <a href="#s4-tp2" onclick="setTimeout(()=>document.getElementById('ramOut').scrollIntoView({behavior:'smooth'}),50)">RAM interactive</a> : à chaque lecture/écriture, les trois bus s'animent.</p>
+
+<h3>4. Initiation à l'assembleur</h3>
+<p>Un ordinateur exécute des programmes, qui sont des suites d'instructions. Mais le CPU est <b>incapable</b> d'exécuter directement un programme écrit en Python : il ne gère que 2 états, ses instructions sont donc codées <b>en binaire</b>.</p>
+<div class="box def"><b>Langage machine</b>L'ensemble des instructions exécutables directement par le microprocesseur constitue le <b>langage machine</b>.</div>
+<p>Une instruction machine est une chaîne binaire composée principalement de 2 parties :</p>
+<ul><li>le champ <b>« code opération »</b> indique au processeur le type de traitement à réaliser (par exemple, le code <span class="mono">00100110</span> peut donner l'ordre d'effectuer une multiplication) ;</li>
+<li>le champ <b>« opérandes »</b> indique les données sur lesquelles l'opération doit être effectuée.</li></ul>
+${instrFormat()}
+
+<h4>Les types d'instructions</h4>
+<p>Les instructions machines sont relativement basiques (on parle d'instructions de <b>bas niveau</b>) :</p>
+<ul>
+<li>les instructions <b>arithmétiques</b> (addition, soustraction, multiplication…). Par exemple : « additionne la valeur contenue dans le registre R1 et le nombre 789, range le résultat dans le registre R0 » ;</li>
+<li>les instructions de <b>transfert de données</b> entre un registre du CPU et la mémoire vive. Par exemple : « prendre la valeur située à l'adresse mémoire 487 et la placer dans le registre R2 », ou « prendre la valeur du registre R1 et la placer à l'adresse mémoire 512 » ;</li>
+<li>les instructions de <b>rupture de séquence</b> (sauts, branchements).</li>
+</ul>
+<p>Les <b>instructions machines sont elles-mêmes situées en mémoire vive</b>. Si l'instruction n°1 est à l'adresse 343, l'instruction n°2 est à l'adresse 344, la n°3 à l'adresse 345… Le CPU passe normalement d'une instruction à celle située à l'adresse <b>immédiatement supérieure</b>.</p>
+<p>Les instructions de <b>rupture de séquence</b> (instructions de <b>saut</b> ou de <b>branchement</b>) interrompent cet ordre sous certaines conditions. Imaginons qu'à l'adresse 354 on ait l'instruction « si la valeur contenue dans R1 est strictement supérieure à 0, alors exécuter l'instruction située à l'adresse 4521 » : si R1 &gt; 0, la prochaine instruction exécutée est celle de l'adresse <b>4521</b> ; sinon, c'est celle de l'adresse <b>355</b>.</p>
+${svgArchi(true)}
+
+<h4>Les 3 natures d'opérandes</h4>
+<div class="tbl-wrap"><table class="instr">
+<tr><th>Nature de l'opérande</th><th>L'opération porte sur…</th><th>Écriture</th></tr>
+<tr><td>1. <b>valeur immédiate</b></td><td>la valeur donnée directement dans l'instruction</td><td><code>#125</code></td></tr>
+<tr><td>2. <b>registre</b> du CPU</td><td>la valeur située dans un registre (R0, R1, R2…)</td><td><code>R2</code></td></tr>
+<tr><td>3. donnée en <b>mémoire vive</b></td><td>la valeur située à l'adresse indiquée</td><td><code>512</code></td></tr>
+</table></div>
+<p>« Additionne le nombre 125 et la valeur située dans le registre R2, range le résultat dans le registre R1 » : 125 est une valeur immédiate (cas 1), R2 et R1 sont des registres (cas 2).<br>
+« Prendre la valeur située dans le registre R1 et la placer à l'adresse mémoire 512 » : 512 est une adresse mémoire (cas 3), R1 un registre (cas 2).</p>
+
+<h4>Du langage machine à l'assembleur</h4>
+<p>Un programme en langage machine est une suite <b>très très longue</b> de « 1 » et de « 0 » : une seule erreur parmi des dizaines de milliers de bits et le programme ne fonctionne pas… Imaginez la difficulté pour retrouver l'erreur !</p>
+<p>Pour pallier cette difficulté, les informaticiens ont remplacé les codes binaires par des <b>symboles mnémoniques</b>, plus faciles à retenir. Au lieu d'écrire <span class="mono">11100010100000100001000001111101</span>, on écrit <code>ADD R1,R2,#125</code> : la signification est identique.</p>
+<div class="box key"><b>À retenir</b>Le processeur ne comprend que le langage machine. Un programme appelé <b>assembleur</b> traduit <code>ADD R1,R2,#125</code> en binaire. Par extension, on dit qu'on <b>programme en assembleur</b> quand on écrit avec ces symboles mnémoniques.</div>
+<p>Il n'est pas question d'apprendre à programmer en assembleur, mais voici les principales instructions (adresses mémoire écrites en base 10 par souci de simplicité) :</p>
+<div class="tbl-wrap"><table class="instr">
+<tr><th>Instruction</th><th>Signification</th></tr>
+<tr><th colspan="2" style="text-align:left">Transfert de données</th></tr>
+<tr><td><code>LDR R1,78</code></td><td>Place la valeur stockée à l'adresse mémoire 78 dans le registre R1.</td></tr>
+<tr><td><code>STR R3,125</code></td><td>Place la valeur stockée dans le registre R3 en mémoire vive à l'adresse 125.</td></tr>
+<tr><td><code>MOV R1, #23</code></td><td>Place le nombre 23 dans le registre R1.</td></tr>
+<tr><td><code>MOV R0, R3</code></td><td>Place la valeur stockée dans le registre R3 dans le registre R0.</td></tr>
+<tr><th colspan="2" style="text-align:left">Arithmétique</th></tr>
+<tr><td><code>ADD R1,R0,#128</code></td><td>Additionne le nombre 128 (une valeur immédiate est identifiée grâce au symbole <b>#</b>) et la valeur de R0, place le résultat dans R1.</td></tr>
+<tr><td><code>ADD R0,R1,R2</code></td><td>Additionne les valeurs de R1 et de R2, place le résultat dans R0.</td></tr>
+<tr><td><code>SUB R1,R0,#128</code></td><td>Soustrait le nombre 128 de la valeur de R0, place le résultat dans R1.</td></tr>
+<tr><td><code>SUB R0,R1,R2</code></td><td>Soustrait la valeur de R2 de la valeur de R1, place le résultat dans R0.</td></tr>
+<tr><th colspan="2" style="text-align:left">Rupture de séquence</th></tr>
+<tr><td><code>B 45</code></td><td>La prochaine instruction à exécuter se situe en mémoire vive à l'adresse 45 (saut <b>inconditionnel</b>).</td></tr>
+<tr><td><code>CMP R0, #23</code></td><td>Compare la valeur de R0 et le nombre 23. Doit précéder un branchement conditionnel BEQ, BNE, BGT ou BLT.</td></tr>
+<tr><td><code>CMP R0, R1</code></td><td>Compare la valeur de R0 et la valeur de R1.</td></tr>
+<tr><td><code>CMP R0, #23<br>BEQ 78</code></td><td>Saut à l'adresse 78 si R0 est <b>égal</b> à 23 (<i>Branch if EQual</i>).</td></tr>
+<tr><td><code>CMP R0, #23<br>BNE 78</code></td><td>Saut à l'adresse 78 si R0 <b>n'est pas égal</b> à 23 (<i>Branch if Not Equal</i>).</td></tr>
+<tr><td><code>CMP R0, #23<br>BGT 78</code></td><td>Saut à l'adresse 78 si R0 est <b>plus grand</b> que 23 (<i>Branch if Greater Than</i>).</td></tr>
+<tr><td><code>CMP R0, #23<br>BLT 78</code></td><td>Saut à l'adresse 78 si R0 est <b>plus petit</b> que 23 (<i>Branch if Less Than</i>).</td></tr>
+<tr><td><code>HALT</code></td><td>Arrête l'exécution du programme.</td></tr>
+</table></div>
+
+${ex('s4tp2-1','Exercice 1','Expliquez brièvement (sur le modèle des exemples ci-dessus) les instructions suivantes :'+
+`<div class="tbl-wrap"><table class="instr"><tr><th>Instructions</th><th>Explications</th></tr>
+<tr><td><code>ADD R0, R1, #42</code></td><td style="min-width:220px"></td></tr><tr><td><code>LDR R5, 98</code></td><td></td></tr>
+<tr><td><code>CMP R4, #18<br>BGT 77</code></td><td></td></tr><tr><td><code>STR R0, 15</code></td><td></td></tr><tr><td><code>B 100</code></td><td></td></tr></table></div>`,
+`<div class="tbl-wrap"><table class="instr"><tr><th>Instructions</th><th>Explications</th></tr>
+<tr><td><code>ADD R0, R1, #42</code></td><td>Additionne le nombre <b>42</b> et la valeur stockée dans le registre <b>R1</b>, place le résultat dans le registre <b>R0</b>.</td></tr>
+<tr><td><code>LDR R5, 98</code></td><td>Place la valeur stockée à l'adresse mémoire <b>98</b> dans le registre <b>R5</b>.</td></tr>
+<tr><td><code>CMP R4, #18<br>BGT 77</code></td><td>Compare la valeur de R4 et le nombre 18 : si la valeur de <b>R4 est plus grande que 18</b>, la prochaine instruction à exécuter se situe à l'adresse mémoire <b>77</b> (sinon on passe à l'instruction suivante).</td></tr>
+<tr><td><code>STR R0, 15</code></td><td>Place la valeur stockée dans le registre <b>R0</b> en mémoire vive à l'adresse <b>15</b>.</td></tr>
+<tr><td><code>B 100</code></td><td>La prochaine instruction à exécuter se situe en mémoire vive à l'adresse <b>100</b> (saut inconditionnel).</td></tr></table></div>
+<div class="box warn"><b>Piège classique</b><code>#42</code> est le <b>nombre</b> 42 ; <code>98</code> sans # est une <b>adresse mémoire</b> : on ne lit pas le nombre 98 mais ce qui est rangé à l'adresse 98.</div>`,'s4tp2')}
+
+${ex('s4tp2-2','Exercice 2','Écrivez les instructions en assembleur correspondant aux phrases suivantes :'+
+`<div class="tbl-wrap"><table class="instr"><tr><th>Explications</th><th>Instructions</th></tr>
+<tr><td>Additionne la valeur stockée dans le registre R0 et la valeur stockée dans le registre R1, le résultat est stocké dans le registre R5.</td><td style="min-width:160px"></td></tr>
+<tr><td>Place la valeur stockée à l'adresse mémoire 878 dans le registre R0.</td><td></td></tr>
+<tr><td>Place le contenu du registre R0 en mémoire vive à l'adresse 124.</td><td></td></tr>
+<tr><td>La prochaine instruction à exécuter se situe en mémoire vive à l'adresse 478.</td><td></td></tr>
+<tr><td>Si la valeur stockée dans le registre R0 est égale à 42, alors la prochaine instruction à exécuter se situe à l'adresse mémoire 85.</td><td></td></tr></table></div>`,
+`<div class="tbl-wrap"><table class="instr"><tr><th>Explications</th><th>Instructions</th></tr>
+<tr><td>Additionne R0 et R1, résultat dans R5.</td><td><code>ADD R5, R0, R1</code></td></tr>
+<tr><td>Valeur de l'adresse 878 → R0.</td><td><code>LDR R0, 878</code></td></tr>
+<tr><td>Contenu de R0 → adresse 124.</td><td><code>STR R0, 124</code></td></tr>
+<tr><td>Prochaine instruction à l'adresse 478.</td><td><code>B 478</code></td></tr>
+<tr><td>Si R0 = 42, saut à l'adresse 85.</td><td><code>CMP R0, #42<br>BEQ 85</code></td></tr></table></div>
+<p>Attention à l'ordre des opérandes : le <b>registre de destination</b> est toujours écrit <b>en premier</b> (<code>ADD R5, …</code>). Pour le test d'égalité, il faut <b>deux</b> instructions : <code>CMP</code> pour comparer, puis <code>BEQ</code> pour sauter.</p>`,'s4tp2')}
+
+<h4>Les labels</h4>
+<p>En fait, les instructions B, BEQ, BNE, BGT et BLT n'utilisent pas directement l'adresse mémoire de la prochaine instruction, mais des <b>labels</b> (étiquettes). Un label correspond à une adresse en mémoire vive : c'est l'assembleur qui fait la traduction « label » → « adresse mémoire ». On évite ainsi de manipuler des adresses en binaire ou en hexadécimal.</p>
+${asm(ASM_EX.label.src)}
+<p>La ligne <code>MOV R0,#18</code> a pour label <b>monLabel</b> car elle est située juste après la ligne <code>monLabel:</code>.</p>
+<p>Concrètement : si la valeur stockée dans R4 est <b>supérieure à 18</b>, on place 18 dans R0 ; <b>sinon</b> on place 14 dans R0.</p>
+<div class="box warn"><b>Attention</b>Le <code>HALT</code> juste après <code>MOV R0,#14</code> est <b>indispensable</b> : sans lui, la ligne <code>MOV R0,#18</code> serait aussi exécutée (même si R4 est inférieur à 18). Testez-le : supprimez ce HALT dans le simulateur ci-dessous !</div>
+${asmBox('asmLabel','Exécutez le programme pas à pas — changez la valeur de départ de R4 (25, puis 10)')}
+
+${ex('s4tp2-3','Exercice 3','Voici un programme Python très simple :'+py(EX3_PY.join('\n'))+
+`<p>et voici son équivalent en assembleur :</p>${asm(ASM_EX.ex3.src)}
+<p>Après avoir analysé très attentivement le programme en assembleur ci-dessus :</p>
+<ol><li>établissez une correspondance entre les lignes du programme Python et les lignes du programme en assembleur ;</li>
+<li>à quoi sert la ligne <code>B endif</code> ?</li>
+<li>à quoi correspondent les adresses mémoire <b>23</b>, <b>75</b> et <b>30</b> ?</li></ol>
+<p><button class="btn ghost" onclick="asmOpen('ex3')">🖥️ Exécuter ce programme dans le simulateur</button></p>`,
+`<p><b>1. Correspondance</b></p>
+<div class="tbl-wrap"><table class="map">
+<tr><th>Python</th><th>Assembleur</th><th>Rôle</th></tr>
+<tr><td>x = 4</td><td>MOV R0, #4<br>STR R0,30</td><td style="font-family:inherit">4 est placé dans R0, puis rangé à l'adresse 30 (la variable x)</td></tr>
+<tr><td>y = 8</td><td>MOV R0, #8<br>STR R0,75</td><td style="font-family:inherit">8 est rangé à l'adresse 75 (la variable y)</td></tr>
+<tr><td>if x == 10:</td><td>LDR R0,30<br>CMP R0, #10<br>BNE else</td><td style="font-family:inherit">on charge x, on le compare à 10 ; s'il est <b>différent</b> on saute au bloc <b>else</b></td></tr>
+<tr><td>&nbsp;&nbsp;&nbsp;&nbsp;y = 9</td><td>MOV R0, #9<br>STR R0,75</td><td style="font-family:inherit">bloc exécuté si x vaut 10</td></tr>
+<tr><td>(fin du bloc if)</td><td>B endif</td><td style="font-family:inherit">saut par-dessus le bloc else</td></tr>
+<tr><td>else:</td><td>else:</td><td style="font-family:inherit">label du bloc « sinon »</td></tr>
+<tr><td>&nbsp;&nbsp;&nbsp;&nbsp;x = x + 1</td><td>LDR R0,30<br>ADD R0, R0, #1<br>STR R0,30</td><td style="font-family:inherit">on charge x, on ajoute 1, on range le résultat dans x</td></tr>
+<tr><td>z = 6</td><td>endif:<br>MOV R0, #6<br>STR R0,23</td><td style="font-family:inherit">6 est rangé à l'adresse 23 (la variable z)</td></tr>
+<tr><td>(fin du programme)</td><td>HALT</td><td style="font-family:inherit">arrêt</td></tr></table></div>
+<p>Remarquez que le test Python <code>x == 10</code> est traduit par <code>BNE</code> (« si différent ») : on saute au bloc <i>else</i> quand la condition est <b>fausse</b>, sinon on « tombe » naturellement dans le bloc <i>if</i>.</p>
+<p><b>2. Rôle de <code>B endif</code></b> : lorsque la condition est vraie, le bloc <i>if</i> (<code>y = 9</code>) est exécuté. Sans <code>B endif</code>, le CPU passerait ensuite à l'instruction suivante, c'est-à-dire au bloc <i>else</i> (<code>x = x + 1</code>), qui serait lui aussi exécuté. <code>B endif</code> permet de <b>sauter par-dessus le bloc else</b> pour aller directement à <code>z = 6</code>.</p>
+<p><b>3. Les adresses</b> : ce sont les cases mémoire où sont rangées les <b>variables</b> : <span class="ans">30 → x</span>, <span class="ans">75 → y</span>, <span class="ans">23 → z</span>.</p>
+<p>Ici x = 4 ≠ 10 : c'est le bloc <i>else</i> qui est exécuté. En fin de programme : <b>x = 5</b> (adresse 30), <b>y = 8</b> (adresse 75), <b>z = 6</b> (adresse 23). Vérifiez-le pas à pas — la ligne Python correspondante s'allume en même temps :</p>
+${asmBox('asmEx3','Exercice 3 : assembleur ↔ Python')}`,'s4tp2')}
+
+<div class="box key"><b>À retenir</b>
+<ul style="margin:4px 0 0">
+<li>La <b>RAM</b> est une suite de cellules d'<b>1 octet</b>, chacune repérée par une <b>adresse</b> ; elle est <b>volatile</b>. La <b>ROM</b> n'est accessible qu'en lecture et n'est pas volatile.</li>
+<li>Le <b>CPU</b> = <b>registres</b> + <b>UAL</b> + <b>unité de commande</b>. Il communique avec la mémoire par les bus d'<b>adresse</b>, de <b>données</b> et de <b>contrôle</b>.</li>
+<li>Le CPU n'exécute que du <b>langage machine</b> (binaire). L'<b>assembleur</b> en est une écriture lisible : <code>LDR</code>, <code>STR</code>, <code>MOV</code>, <code>ADD</code>, <code>SUB</code>, <code>CMP</code>, <code>B</code>, <code>BEQ</code>…, <code>HALT</code>.</li>
+<li>Une structure <b>if / else</b> de Python devient en assembleur une comparaison <code>CMP</code> suivie de <b>sauts</b>.</li>
+</ul></div>
+<p><a class="vid" href="#outils-asm">🖥️ S'entraîner dans le simulateur d'assembleur</a> <a class="vid" href="#outils-memoire">🧪 RAM et bascule D</a></p>
+`;
+
+/* ---------- Outils du Laboratoire ---------- */
+TOOLS.push({id:'memoire', label:'Mémoire : RAM et bascule', icon:'🧮', d:'Lire et écrire dans une RAM, observer les bus, mémoriser un bit avec une bascule D.'});
+TOOLS.push({id:'asm', label:'Simulateur d\'assembleur', icon:'🖥️', d:'Exécuter pas à pas un programme (LDR, STR, MOV, ADD, CMP, B…) et observer registres, bus et mémoire.'});
+PAGES['outils/memoire'] = () => `<h2 class="page">🧮 Mémoire : RAM et bascule</h2>
+<p class="sub">Voir le <a href="#s4-tp2">TP2 · Mémoire et microprocesseur</a>.</p>
+<div class="widget"><div class="wh">🧪 Une RAM de 8 octets <span class="tag">Simulation</span></div><div id="ramOut"></div></div>
+<div class="widget"><div class="wh">💡 Bascule D : mémoriser 1 bit <span class="tag">Simulation</span></div><div id="latchOut"></div></div>`;
+PAGES['outils/asm'] = () => `<h2 class="page">🖥️ Simulateur d'assembleur</h2>
+<p class="sub">Choisissez un exemple ou écrivez votre propre programme. Instructions reconnues : <span class="mono">LDR STR MOV ADD SUB CMP B BEQ BNE BGT BLT HALT</span>, registres R0 à R7, labels (<span class="mono">nom:</span>), commentaires après <span class="mono">//</span>.</p>
+<div class="widget"><div id="asmLab"></div></div>
+<div class="box"><b>Simplification</b>Dans un vrai ordinateur, les instructions sont elles aussi rangées en mémoire vive et chargées par le bus. Ici, le programme est affiché à part (adresses 0, 1, 2…) et le schéma des bus ne montre que les accès aux <b>données</b> (LDR et STR).</div>`;
+
+function mountTP2(r){
+  if(r==='s4/tp2'){ drawRam(); drawLatch();
+    asmNew('asmLabel',{src:ASM_EX.label.src, init:{R4:25}, editable:false}); drawAsm('asmLabel', true);
+    asmNew('asmEx3',{src:ASM_EX.ex3.src, py:EX3_PY, map:EX3_MAP, editable:false}); drawAsm('asmEx3', true); }
+  if(r==='outils/memoire'){ drawRam(); drawLatch(); }
+  if(r==='outils/asm'){ const k=store.get('asmEx','label'); const e=ASM_EX[k]||ASM_EX.label;
+    asmNew('asmLab',{src:e.src, init:Object.assign({},e.init||{}), mem:Object.assign({},e.mem||{}), examples:true, cur:k, py: k==='ex3'?EX3_PY:null, map:k==='ex3'?EX3_MAP:null});
+    drawAsm('asmLab', true); store.set('asmEx','label'); }
+}
+
+/* ---------- Quiz (TP2) ---------- */
+QUIZ.push(
+  {seq:4, q:'Chaque cellule de la mémoire vive stocke :', o:['1 bit','1 octet','1 kilo-octet','1 instruction Python'], a:1, e:'La mémoire gère les bits 8 par 8 : chaque cellule contient un octet et possède une adresse.'},
+  {seq:4, q:'Que se passe-t-il pour le contenu de la RAM lors d\'une coupure de courant ?', o:['Il est conservé','Il est copié sur le disque','Il est perdu','Il passe en ROM'], a:2, e:'La RAM est volatile : les condensateurs se déchargent.'},
+  {seq:4, q:'Quelle mémoire contient les informations de démarrage (BIOS) ?', o:['La RAM','La ROM','Les registres','Le cache'], a:1, e:'La ROM (mémoire morte) n\'est pas volatile et n\'est accessible qu\'en lecture.'},
+  {seq:4, q:'Quelle partie du CPU effectue les calculs ?', o:['L\'unité de commande','Les registres','L\'UAL','Le bus'], a:2, e:'L\'unité arithmétique et logique (UAL / ALU) réalise les calculs.'},
+  {seq:4, q:'Quel bus indique s\'il s\'agit d\'une lecture ou d\'une écriture ?', o:['Le bus d\'adresse','Le bus de données','Le bus de contrôle','Le bus USB'], a:2, e:'Le bus de contrôle spécifie le type d\'action.'},
+  {seq:4, q:'Que fait l\'instruction LDR R2, 50 ?', o:['Place 50 dans R2','Place la valeur de l\'adresse 50 dans R2','Range R2 à l\'adresse 50','Saute à l\'adresse 50'], a:1, e:'LDR charge (load) une valeur depuis la mémoire ; sans #, 50 est une adresse.'},
+  {seq:4, q:'Dans ADD R1, R0, #7, que représente #7 ?', o:['L\'adresse 7','Le registre R7','La valeur immédiate 7','La 7e instruction'], a:2, e:'Le symbole # identifie une valeur immédiate.'},
+  {seq:4, q:'Après CMP R0, #5, quelle instruction saute si R0 < 5 ?', o:['BEQ','BNE','BGT','BLT'], a:3, e:'BLT = Branch if Less Than.'},
+  {seq:4, q:'Quel programme traduit ADD R1,R2,#125 en binaire ?', o:['Un compilateur Python','Un assembleur','Le BIOS','L\'UAL'], a:1, e:'L\'assembleur traduit les mnémoniques en langage machine.'},
+  {seq:4, q:'À quoi sert « B endif » à la fin d\'un bloc if ?', o:['À arrêter le programme','À sauter par-dessus le bloc else','À comparer deux valeurs','À revenir au début'], a:1, e:'Sans ce saut, le bloc else serait aussi exécuté.'}
+);
+
 /* =====================================================================
    ACCUEIL
    ===================================================================== */
@@ -1140,6 +1789,7 @@ function render(){
   if(r==='outils/texte') toolTexte();
   if(r==='outils/ieee') toolIEEE();
   if(r==='outils/logique') drawSim();
+  mountTP2(r);
 }
 function go(h, force){ if(location.hash===h && force) render(); else location.hash=h; }
 function initAscii(){
