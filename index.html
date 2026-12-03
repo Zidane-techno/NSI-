@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NSI 1ère — Lycée français</title>
+<title>NSI 1ère — Lycée français — Mohamed Ben Zidane</title>
+<meta name="author" content="Mohamed Ben Zidane">
+<meta name="description" content="Cours, TP et laboratoire interactif de Première NSI (représentation des données, logique booléenne, architecture) conçus par Mohamed Ben Zidane, ingénieur pédagogique numérique.">
 <style>
 :root{
   --bg:#f6f4ef; --panel:#ffffff; --ink:#1d2433; --muted:#5d6678; --line:#e3dfd5;
@@ -142,7 +144,9 @@ textarea{width:100%;min-height:70px}
   <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
   <span class="logo">NSI</span>
   <h1>Première NSI — Lycée français</h1>
+  <span class="author" style="margin-left:auto;font-size:14px;opacity:.85">Conçu par Mohamed Ben Zidane</span>
 </header>
+<noscript><p style="padding:16px">Première NSI : cours, TP et laboratoire interactif (convertisseur de bases, complément à 2, encodage de texte, visualiseur IEEE 754, simulateur de portes logiques, quiz). Conçu par Mohamed Ben Zidane. Activez JavaScript pour afficher le contenu.</p></noscript>
 <div class="wrap">
   <nav class="side" id="side"></nav>
   <main id="main"></main>
@@ -1805,5 +1809,6 @@ window.addEventListener('hashchange', render);
 $('#menuBtn').onclick = () => $('#side').classList.toggle('open');
 render();
 </script>
+<script data-goatcounter="https://zidane-techno.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
